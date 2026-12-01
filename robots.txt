@@ -1,0 +1,24 @@
+# Cloudflare adauga automat blocul "Managed content" (training crawlers blocati).
+# Boti de search/citare AI: permisi explicit.
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+Sitemap: https://rostor.ro/sitemap.xml
