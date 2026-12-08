@@ -226,6 +226,7 @@ document.addEventListener('click', event => {
 document.addEventListener('click', event => {
   const control = event.target.closest('[data-action]');
   const nav = document.querySelector('.header .nav'), toggle = document.querySelector('.menu-toggle');
+  document.querySelectorAll('.nav-group[open]').forEach(group => { if (!group.contains(event.target)) group.open = false; });
   if (!control) {
     if (event.target.closest('.header .nav a') && nav) { nav.classList.remove('open'); toggle?.setAttribute('aria-expanded', 'false'); }
     return;
@@ -246,15 +247,47 @@ document.addEventListener('click', event => {
     telefon: 'Numărul de telefon nu pare corect.',
     sursa: 'Spune-ne la ce catalog sau furnizor ai cont.',
     lung: 'Unul dintre câmpuri e prea lung.',
-    'prea-multe': 'Am primit deja mai multe cereri de la tine. Încearcă din nou peste o oră sau scrie-ne la robert@rostor.ro.'
+    'prea-multe': 'Am primit deja mai multe cereri de la tine. Încearcă din nou peste o oră sau scrie-ne la contact@rostor.ro.'
   };
   if (error) {
     box.querySelector('[data-title]').textContent = 'Cererea nu a plecat.';
-    box.querySelector('[data-text]').textContent = reasons[error] || 'Ceva nu a mers. Încearcă din nou sau scrie-ne la robert@rostor.ro.';
+    box.querySelector('[data-text]').textContent = reasons[error] || 'Ceva nu a mers. Încearcă din nou sau scrie-ne la contact@rostor.ro.';
     const back = box.querySelector('[data-back]');
     back.textContent = 'Înapoi la formular';
     back.href = '/contact';
   } else if (q.get('tip') === 'integrare') {
     box.querySelector('[data-text]').textContent = 'Am primit cererea de integrare. Te sunăm ca să vedem împreună ce cont ai și cum îl conectăm.';
   }
+})();
+
+// Meniul de sus: o singură listă deschisă odată; Escape o închide.
+document.addEventListener('toggle', event => {
+  const group = event.target;
+  if (!(group instanceof HTMLDetailsElement) || !group.matches('.nav-group') || !group.open) return;
+  document.querySelectorAll('.nav-group[open]').forEach(other => { if (other !== group) other.open = false; });
+}, true);
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape') return;
+  document.querySelectorAll('.nav-group[open]').forEach(group => { group.open = false; group.querySelector('summary')?.focus(); });
+});
+
+// Prima pagină: fereastra animației ia exact înălțimea rămasă pe ecran, ca titlul și animația să se vadă împreună.
+(function () {
+  const win = document.querySelector('.demo-stage .ld-window');
+  if (!win) return;
+  const card = win.closest('.live-demo');
+  let width = 0;
+  const fit = force => {
+    if (!force && innerWidth === width) return; // pe telefon, bara browserului schimbă înălțimea la scroll
+    width = innerWidth;
+    document.documentElement.style.removeProperty('--ld-h');
+    const top = win.getBoundingClientRect().top + scrollY;
+    const below = parseFloat(getComputedStyle(card).paddingBottom) + 14;
+    const min = innerWidth <= 760 ? 300 : 360;
+    const h = Math.round(Math.max(min, Math.min(640, innerHeight - top - below)));
+    document.documentElement.style.setProperty('--ld-h', h + 'px');
+  };
+  fit(true);
+  addEventListener('resize', () => fit(false));
+  document.fonts?.ready.then(() => fit(true));
 })();
