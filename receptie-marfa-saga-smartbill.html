@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111111">
+<meta name="description" content="Încarci factura furnizorului din e-Factura. Rostor verifică totalurile, TVA-ul și furnizorul și pregătește NIR-ul în SmartBill. Tu aprobi.">
+<title>Recepție marfă (NIR) în SmartBill și Saga — Rostor</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/b2b.css"><link rel="canonical" href="https://rostor.ro/receptie-marfa-saga-smartbill"><meta property="og:type" content="website"><meta property="og:locale" content="ro_RO"><meta property="og:site_name" content="Rostor"><meta property="og:title" content="Recepție marfă (NIR) în SmartBill și Saga — Rostor"><meta property="og:description" content="Încarci factura furnizorului din e-Factura. Rostor verifică totalurile, TVA-ul și furnizorul și pregătește NIR-ul în SmartBill. Tu aprobi."><meta property="og:url" content="https://rostor.ro/receptie-marfa-saga-smartbill"><meta property="og:image" content="https://rostor.ro/assets/hero.webp"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Rostor", "item": "https://rostor.ro/"}, {"@type": "ListItem", "position": 2, "name": "Recepție marfă (NIR)", "item": "https://rostor.ro/receptie-marfa-saga-smartbill"}]}</script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="r-mark" viewBox="0 0 48 48"><path fill="currentColor" d="M0 2h32c9 0 15 7 15 15 0 6-3 11-9 14l10 15H34L21 29l7-13H11L0 2Zm0 16h11l11 12L0 46V18Z"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M21 12H4m7-7-7 7 7 7"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 11 6-11 6L1 8l11-6Zm-9 10-2 1 11 6 11-6-2-1M3 17l-2 1 11 6 11-6-2-1"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M13 2H5a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V10Zm0 0v8h8M7 13h10M7 17h8"/></symbol>
+<symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 6h13v11H8m7-8h4l4 5v3h-3m-5 0h1M1 10h5m-5 4h3"/><circle cx="6" cy="17" r="2"/><circle cx="18" cy="17" r="2"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6 6"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><path d="m10 2-.7 3.2-2 .9L4.5 5 2 9l2.5 2v2L2 15l2.5 4 2.8-1.1 2 .9.7 3.2h4l.7-3.2 2-.9 2.8 1.1 2.5-4-2.5-2v-2L22 9l-2.5-4-2.8 1.1-2-.9L14 2Z"/><circle cx="12" cy="12" r="3.6"/></symbol>
+<symbol id="i-bot" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="4"/><path d="M12 7V4M1 12v4m22-4v4m-15-3h.01m7.99 0h.01"/><circle cx="12" cy="3" r="1"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="m12 2 10 6v9l-10 5-10-5V8Zm0 10v10M2 8l10 4 10-4M7 5l10 5"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 22v-2a8 8 0 0 1 16 0v2"/></symbol>
+<symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 3H4v18h6m2-9h10m-4-4 4 4-4 4"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+<symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 1v22M1 12h22M4 4l16 16M20 4 4 20M8 2l8 20M2 16l20-8"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11a9 9 0 0 1-9 9H4l2-4a9 9 0 1 1 15-5Z"/><path d="M8 9h8m-8 4h5"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h1"/></symbol>
+</svg>
+<a class="skip" href="#principal">Sari la conținut</a>
+<div id="app"><header class="header"><div class="header-row wrap"><a href="/" class="brand" aria-label="Rostor, pagina principală"><svg aria-hidden="true"><use href="#r-mark"></use></svg>rostor.</a><nav class="nav" aria-label="Navigare site"><details class="nav-group is-current"><summary>Programul</summary><div class="nav-panel"><a href="/ofertare-piese-auto"><b>Ofertare piese auto</b><small>De la seria de șasiu la oferta pentru client</small></a><a href="/receptie-marfa-saga-smartbill" aria-current="page"><b>Recepție marfă (NIR)</b><small>Factura furnizorului, verificată și pregătită în SmartBill</small></a><a href="/preferinte"><b>Preferințe</b><small>Adaos, mărci, oferta și datele firmei</small></a><a href="/integrari"><b>Integrări</b><small>Furnizori, cataloage și programe</small></a></div></details><details class="nav-group"><summary>Pentru cine</summary><div class="nav-panel"><a href="/pentru-magazine-piese-auto"><b>Magazine de piese auto</b><small>Oferte, clienți și recepția mărfii</small></a><a href="/pentru-service-uri"><b>Service-uri auto</b><small>Piesele pentru lucrare, cu oferta pentru client</small></a></div></details><a href="/preturi">Prețuri</a><details class="nav-group"><summary>Ajutor</summary><div class="nav-panel"><a href="/ghid"><b>Ghid de utilizare</b><small>De la cont la prima ofertă</small></a><a href="/intrebari"><b>Întrebări frecvente</b><small>Răspunsuri scurte și siguranța datelor</small></a></div></details><a href="/contact">Contact</a><a class="mobile-login" href="https://app.rostor.ro/cont">Intră în cont</a></nav><div class="header-actions"><a class="btn btn-outline login" href="https://app.rostor.ro/cont">Intră în cont</a><a class="btn btn-yellow " href="https://app.rostor.ro/start">Creează cont</a><button class="menu-toggle" type="button" aria-label="Meniu" aria-expanded="false" data-action="menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg></button></div></div></header><main id="principal" tabindex="-1"><section class="section dark b2b-hero"><div class="wrap"><p class="b2b-crumbs"><a href="/">Rostor</a> / Recepție marfă (NIR)</p><h1>Recepție marfă (NIR)</h1><p class="b2b-lead">Încarci factura furnizorului din e-Factura. Rostor o verifică și pregătește NIR-ul în programul tău, iar tu aprobi.</p><div class="b2b-hero-actions"><a class="btn btn-yellow btn-large" href="https://app.rostor.ro/start">Creează cont</a></div></div></section>
+<section class="section b2b-body"><div class="wrap b2b-flow">
+<div class="b2b-block"><h2>Pașii</h2><div class="b2b-cards b2b-steps"><div class="b2b-card"><h3>1. Factura</h3><p>Descarci factura din SPV (XML sau ZIP) și o dai asistentului.</p></div><div class="b2b-card"><h3>2. Verificarea</h3><p>Rostor citește fiecare linie și verifică totalurile, TVA-ul și furnizorul.</p></div><div class="b2b-card"><h3>3. Excepțiile</h3><p>Rezultatul apare în portal, la Prezentare → Recepție facturi.</p></div><div class="b2b-card"><h3>4. Aprobarea</h3><p>Aprobi recepția în portal.</p></div><div class="b2b-card"><h3>5. NIR-ul</h3><p>Documentul se pregătește în programul tău.</p></div></div><div class="b2b-chat"><p><span class="who">Tu:</span> Fă recepția pentru factura asta.</p><p><span class="who">Rostor:</span> Verificările pe total, TVA și furnizor, apoi recepția pregătită pentru aprobare.</p><small>Exemplu cu date fictive.</small></div></div>
+<div class="b2b-block"><h2>Ce se verifică</h2><p class="b2b-intro">Ca să prinzi diferențele înainte să intre marfa în gestiune.</p><div class="b2b-cards"><div class="b2b-card"><h3>Totalul</h3><p>Totalul facturii față de suma liniilor.</p></div><div class="b2b-card"><h3>TVA-ul</h3><p>Pe fiecare linie și pe total.</p></div><div class="b2b-card"><h3>Furnizorul</h3><p>Codul fiscal și numele, față de cele din program.</p></div><div class="b2b-card"><h3>Produsele</h3><p>Liniile care nu se potrivesc cu produse cunoscute.</p></div></div></div>
+<div class="b2b-block"><h2>SmartBill și Saga</h2><div class="b2b-cards"><div class="b2b-card"><h3>SmartBill</h3><p>Se conectează cu emailul, tokenul API și CIF-ul din contul SmartBill. Rostor creează NIR ciornă și proforme.</p></div><div class="b2b-card"><h3>Saga <span class="b2b-tag">În testare</span></h3><p>Se conectează cu cheia API din SAGA WEB. Importul facturilor îl aprobi în Recepție facturi.</p></div></div><p class="b2b-note">Facturile finale, încasările și trimiterea în SPV rămân în programul tău. Folosești alt program? <a href="/contact?tip=integrare">Spune-ne</a>.</p></div>
+<div class="b2b-block"><h2>Ce nu face</h2><div class="b2b-cards"><div class="b2b-card"><h3>Nu emite facturi</h3><p>Și nu trimite nimic în SPV.</p></div><div class="b2b-card"><h3>Nu modifică factura</h3><p>Factura furnizorului rămâne cum a venit.</p></div><div class="b2b-card"><h3>Nu ține locul contabilului</h3><p>Semnalează diferențele. Răspunderea pentru documente rămâne a firmei.</p></div><div class="b2b-card"><h3>Nu descarcă singur din SPV</h3><p>Încă nu. Legătura cu ANAF SPV vine în curând.</p></div></div></div>
+</div></section>
+<section class="section dark pilot b2b-cta-band"><div class="wrap pilot-grid"><div><h2 class="site-h2">Încearcă Rostor <span>pe cererile tale reale.</span></h2><p class="pilot-lead">Accesul anticipat e gratuit. Pilotul include configurarea împreună, la o primă întâlnire.</p><a class="btn btn-yellow btn-large" href="/contact?tip=pilot" data-tip="pilot">Vreau în pilot</a></div><ol class="pilot-points"><li><strong aria-hidden="true">01</strong><div><h3>Creezi contul</h3><p>Gratuit, în accesul anticipat.</p></div></li><li><strong aria-hidden="true">02</strong><div><h3>Conectezi asistentul și furnizorii</h3><p>Cu conturile tale, deci vezi prețurile tale.</p></div></li><li><strong aria-hidden="true">03</strong><div><h3>Ceri prima ofertă</h3><p>Scrii VIN-ul și piesa într-o conversație nouă.</p></div></li></ol></div></section></main><footer class="footer site-footer"><div class="wrap">
+<div class="footer-top">
+<div class="footer-intro"><a href="/" class="brand" aria-label="Rostor, pagina principală"><svg aria-hidden="true"><use href="#r-mark"></use></svg>rostor.</a>
+<p>Oferte de piese auto din Claude, ChatGPT și Gemini, cu furnizorii și prețurile tale.</p>
+<a class="btn btn-yellow" href="/contact">Scrie-ne</a>
+<p class="footer-mail"><a href="mailto:contact@rostor.ro">contact@rostor.ro</a></p></div>
+<div class="footer-cols">
+<div class="fcol"><h3>Programul</h3><ul><li><a href="/ofertare-piese-auto">Ofertare piese auto</a></li><li><a href="/receptie-marfa-saga-smartbill">Recepție marfă (NIR)</a></li><li><a href="/preferinte">Preferințe</a></li><li><a href="/integrari">Integrări</a></li></ul></div>
+<div class="fcol"><h3>Pentru cine</h3><ul><li><a href="/pentru-magazine-piese-auto">Magazine de piese auto</a></li><li><a href="/pentru-service-uri">Service-uri auto</a></li><li><a href="/preturi">Prețuri</a></li></ul></div>
+<div class="fcol"><h3>Ajutor</h3><ul><li><a href="/ghid">Ghid de utilizare</a></li><li><a href="/intrebari">Întrebări frecvente</a></li><li><a href="/intrebari#siguranta">Siguranța datelor</a></li></ul></div>
+<div class="fcol"><h3>Firma</h3><ul><li><a href="/despre">Despre noi</a></li><li><a href="/contact">Contact</a></li><li><a href="/contact?tip=pilot">Vreau în pilot</a></li><li><a href="/contact?tip=integrare">Cere o integrare</a></li><li><a href="https://app.rostor.ro/start">Creează cont</a></li><li><a href="https://app.rostor.ro/cont">Intră în cont</a></li></ul></div>
+<div class="fcol"><h3>Legal</h3><ul><li><a href="/termeni">Termeni și condiții</a></li><li><a href="/confidentialitate">Confidențialitate</a></li><li><a href="/cookies">Politica de cookies</a></li><li><button type="button" data-action="cookie-settings">Setări cookies</button></li></ul></div>
+</div></div>
+<div class="footer-bottom"><p>© 2026 Rostor</p><p>Datele din demonstrație sunt fictive.</p></div>
+</div></footer><dialog class="cookie-dialog" id="cookie-dialog" aria-labelledby="cookie-title"><h2 id="cookie-title">Setări cookies</h2>
+    <p>Site-ul rostor.ro nu setează cookie-uri și nu păstrează nimic în browser.</p><p><strong>Analiză și marketing</strong><br>Nu le folosim.</p>
+    <form method="dialog"><button class="btn btn-yellow" autofocus>Închide</button></form>
+  </dialog></div>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>
