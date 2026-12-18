@@ -102,3 +102,22 @@
 .b2b-article .b2b-shot{max-width:560px}
 .b2b-article .b2b-cards{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
 .b2b-card p.b2b-price small{font:600 16px/1 var(--body);vertical-align:6px}
+
+/* Păstrăm titlul secțiunii sub meniul fix și pașii de conectare pe toată lățimea. */
+.b2b-article h2[id] { scroll-margin-top: 108px; }
+@media (max-width: 640px) {
+  .setup-table, .setup-table tbody, .setup-table tr, .setup-table td { display: block; }
+  .setup-table thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  .setup-table tr { padding:16px 0; border-top:1px solid var(--black); }
+  .setup-table td { border:0; padding:4px 2px; font-size:16px; }
+  .setup-table td:first-child { font-size:20px; font-weight:750; }
+  .setup-table td:last-child { color:var(--muted); font-size:15px; }
+  .setup-table td:last-child::before { content:"Acces · "; font-weight:700; }
+}
+
+.b2b-article, .b2b-toc { min-width:0; }
+.b2b-article code { overflow-wrap:anywhere; }
+@media (max-width:600px) {
+  .legal-page table { display:block; max-width:100%; overflow-x:auto; }
+  .legal-page th, .legal-page td { min-width:8rem; }
+}

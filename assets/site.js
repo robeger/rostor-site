@@ -37,19 +37,19 @@ const demoScenarios = [
     blocks:[
       { t:'user', step:0, text:'Client cu Dacia Logan 1.5 dCi din 2017. Vrea filtru de ulei și filtru de aer.' },
       { t:'tool', step:1, wait:900, text:'Rostor · identifică vehiculul după marcă, model și an' },
-      { t:'ai', step:1, wait:900, text:'Logan II 1.5 dCi din 2017 are motorul K9K, 90 CP. Dacă ai talonul sau VIN-ul, verific și varianta exactă.' },
+      { t:'ai', step:1, wait:900, text:'Am căutat variante pentru Logan II 1.5 dCi. Verifică motorizarea exactă după seria de șasiu înainte să alegi filtrele.' },
       { t:'panel', step:2, wait:1000, car:'Dacia Logan II 1.5 dCi · 2017', part:'Filtru ulei + filtru aer', total:61, rows:[
         ['Mann', 'W 75/3', 'ePiesa', 'În stoc', 38], ['Bosch', 'F 026 407 209', 'Autokarma', 'În stoc', 41], ['Mann', 'C 2433/2', 'ePiesa', 'În stoc', 52], ['Filtron', 'AP 186/1', 'Unix Auto', 'Mâine', 47]], picks:[0, 2] },
       { t:'offer', step:3, wait:2600, client:'Ionescu', no:'OF-2026-0143', lines:[['Mann', 'W 75/3', 1, 38], ['Mann', 'C 2433/2', 1, 52]] }
     ]
   },
   {
-    id:'talon', label:'Din poza talonului', hint:'Faci o poză și o trimiți',
+    id:'talon', label:'Din poza talonului', hint:'Exemplu cu date fictive',
     steps:['Trimiți poza talonului', 'Rostor citește VIN-ul', 'Vezi prețurile la furnizori', 'Primești oferta'],
     blocks:[
       { t:'user', step:0, talon:true, text:'Kit distribuție pentru mașina asta.' },
-      { t:'tool', step:1, wait:1000, text:'Rostor · citește talonul și decodează VIN-ul' },
-      { t:'ai', step:1, wait:900, text:'Hyundai i30 1.4 (G4LC), 2015. Motorul are lanț, nu curea: kitul înseamnă lanț, întinzător, braț și patine.' },
+      { t:'tool', step:1, wait:1000, text:'Asistentul citește seria, iar Rostor caută mașina' },
+      { t:'ai', step:1, wait:900, text:'Am citit Hyundai i30 1.4, 2015. Confirmă seria și verifică în catalog tipul distribuției înainte de ofertare.' },
       { t:'panel', step:2, wait:1000, car:'Hyundai i30 1.4 · 2015', part:'Kit lanț distribuție', total:22, rows:[
         ['Febi', '107289', 'Autokarma', 'În stoc', 612], ['SWAG', '33 10 3145', 'ePiesa', 'Mâine', 648], ['INA', '559 0123 10', 'Bárdi Auto', '2 zile', 705], ['Hyundai original', '24321-03HA0', 'Unix Auto', '4 zile', 1180, true]], picks:[0] },
       { t:'offer', step:3, wait:2200, client:'Marin', no:'OF-2026-0144', lines:[['Febi', '107289', 1, 612]] }
@@ -59,11 +59,11 @@ const demoScenarios = [
     id:'lista', label:'Răspuns ca listă', hint:'Direct în conversație, fără panou',
     steps:['Ceri o listă scurtă', 'Rostor caută la furnizori', 'Alegi din listă', 'Primești textul ofertei'],
     blocks:[
-      { t:'user', step:0, text:'Ulei motor 5W30, 4 litri. Dă-mi o listă scurtă cu ce e în stoc.' },
-      { t:'tool', step:1, wait:900, text:'Rostor · caută la 4 furnizori' },
-      { t:'list', step:1, wait:900, intro:'Patru variante în stoc, ordonate după preț:', rows:[['Elf Evolution 900 SXR 5W30 · 4 l', 'ePiesa', 168], ['Mobil Super 3000 XE 5W30 · 4 l', 'Autokarma', 189], ['Castrol Edge 5W30 LL · 4 l', 'ePiesa', 214], ['Motul 8100 X-clean 5W30 · 4 l', 'Bárdi Auto', 236]], note:'Nu știu norma cerută de motor (ACEA sau aprobarea producătorului). Verific-o înainte să alegi, sau dă-mi VIN-ul.' },
-      { t:'user', step:2, wait:2400, text:'Fă oferta cu Castrol, 2 bucăți, pentru Ionescu.' },
-      { t:'text', step:3, wait:1100, text:'Bună ziua, domnule Ionescu! Vă trimit oferta OF-2026-0145:\n2 × Castrol Edge 5W30 LL, 4 l — 428 lei, în stoc.\nValabilă 3 zile. Vă mulțumim!' }
+      { t:'user', step:0, text:'Caută LAK373. Vreau variantele în text, cu disponibilitate și preț de vânzare.' },
+      { t:'tool', step:1, wait:900, text:'Rostor · caută după cod la furnizorii compatibili' },
+      { t:'list', step:1, wait:900, intro:'Filtru de habitaclu · LAK 373', rows:[['MAHLE LAK 373', 'Autokarma', 124], ['KNECHT LAK 373', 'Autokarma', 132]], note:'Ambele variante sunt în depozitul furnizorului. Verifică termenul de livrare înainte să îl confirmi clientului.' },
+      { t:'user', step:2, wait:2400, text:'Pregătește oferta pentru două filtre MAHLE.' },
+      { t:'text', step:3, wait:1100, text:'Bună ziua! Vă trimit oferta pentru filtrele de habitaclu MAHLE LAK 373.\n2 × 124 lei = 248 lei.\nDisponibile în depozitul furnizorului. Oferta este valabilă 3 zile.' }
     ]
   }
 ];
@@ -112,17 +112,17 @@ function demoBlock(b) {
     <div class="ld-dg-body">${diagramArt(b.pick)}<div class="ld-dg-list"><ol>${b.parts.map(([n, name, code], i) => `<li class="${i === b.pick ? 'pick' : ''}"><span>${n}</span><div>${esc(name)}<code>${code}</code></div></li>`).join('')}</ol><svg class="ld-cursor" style="--row:${b.pick}" viewBox="0 0 16 20" aria-hidden="true"><path d="M1 1l13 10-6 1 3 6-2.5 1-3-6-4.5 4z"/></svg></div></div></div>`;
   if (b.t === 'panel') return `<div class="ld-card ld-panel"><header><b class="ld-logo">rostor.</b><span>Alegerea pieselor</span><small>${b.total} produse · 4 furnizori</small></header>
     <p class="ld-meta">${b.car ? `<span>Mașina <b>${esc(b.car)}</b></span>` : ''}<span>Piesa <b>${esc(b.part)}</b></span></p>
-    <div class="ld-table"><div class="ld-tr ld-th"><span></span><span>Piesă</span><span>Furnizor</span><span>Disponibilitate</span><span>Preț</span></div>
+    <div class="ld-table"><div class="ld-tr ld-th"><span></span><span>Piesă</span><span>Furnizor</span><span>Disponibilitate</span><span>Preț client</span></div>
     ${b.rows.map(([brand, code, sup, avail, price, orig], i) => { const k = b.picks.indexOf(i);
       return `<div class="ld-tr${k >= 0 ? ' pick' : ''}" style="--i:${i};--k:${k}"><span class="ld-check" aria-hidden="true"></span><span class="ld-part-name"><b>${brand}</b> ${code}${orig ? ' <em>original</em>' : ''}</span><span>${sup}</span><span class="${avail === 'În stoc' ? 'ok' : ''}">${avail}</span><b>${lei(price)}</b></div>`; }).join('')}</div>
-    <footer><span>${b.picks.length} ${b.picks.length === 1 ? 'selectată' : 'selectate'}</span><span class="ld-btn" style="--k:${b.picks.length}">Pregătește oferta</span></footer></div>`;
+    <footer><span>${b.picks.length} ${b.picks.length === 1 ? 'selectată' : 'selectate'}</span><span>Prețuri de vânzare</span></footer></div>`;
   if (b.t === 'offer') { const sum = b.lines.reduce((s, [, , q, p]) => s + q * p, 0);
     return `<div class="ld-card ld-offer"><header><b>Oferta ${b.no}</b><small>pentru ${esc(b.client)} · valabilă 3 zile</small></header>
     <ul>${b.lines.map(([brand, code, q, p], i) => `<li><span>${b.variants ? `<em>Varianta ${'AB'[i]}</em>` : ''}${brand} ${code}</span><span>${q} buc.</span><b>${lei(q * p)}</b></li>`).join('')}</ul>
     <p class="ld-total">${b.variants ? '<span>Clientul alege una dintre variante</span>' : `<span>Total</span><b>${lei(sum)}</b>`}</p>
-    <div class="ld-actions"><span>PDF</span><span>Excel</span><span>Copiază</span><span class="ld-sb">Proformă în SmartBill</span></div></div>`; }
-  if (b.t === 'list') return `<div class="ld-msg ld-ai"><p>${esc(b.intro)}</p><ol class="ld-list">${b.rows.map(([name, sup, price], i) => `<li style="--i:${i}"><span>${esc(name)}<small>${sup} · în stoc</small></span><b>${lei(price)}</b></li>`).join('')}</ol><p class="ld-note">${esc(b.note)}</p></div>`;
-  if (b.t === 'text') return `<div class="ld-msg ld-ai"><p>Textul ofertei, gata de trimis clientului:</p><div class="ld-quote">${esc(b.text).replace(/\n/g, '<br>')}</div><div class="ld-actions"><span>Copiază</span><span>PDF</span><span>Excel</span></div></div>`;
+    </div>`; }
+  if (b.t === 'list') return `<div class="ld-msg ld-ai"><p>${esc(b.intro)}</p><ol class="ld-list">${b.rows.map(([name, sup, price], i) => `<li style="--i:${i}"><span>${esc(name)}<small>${sup} · depozit furnizor</small></span><b>${lei(price)}</b></li>`).join('')}</ol><p class="ld-note">${esc(b.note)}</p></div>`;
+  if (b.t === 'text') return `<div class="ld-msg ld-ai"><p>Textul ofertei pentru client</p><div class="ld-quote">${esc(b.text).replace(/\n/g, '<br>')}</div></div>`;
   return '';
 }
 function demoSteps(s, current) {
@@ -130,70 +130,76 @@ function demoSteps(s, current) {
 }
 
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const demo = { el:null, i:0, b:0, clock:0, plan:[], paused:false, visible:false, end:0 };
-const typeTime = text => text.length * 24 + 450;
-function demoPlan(s) {
-  let t = 500;
-  return s.blocks.map(b => { t += b.wait || 0; const at = t; if (b.t === 'user') t += typeTime(b.text); return at; });
+const demo = { el:null, i:0, b:0, clock:0, paused:false, visible:false };
+function demoControls() {
+  const root = demo.el.closest('.live-demo');
+  const end = demo.b === demoScenarios[demo.i].blocks.length;
+  const toggle = root.querySelector('[data-demo-toggle]');
+  if (end && document.activeElement === toggle) root.querySelector('[data-demo-jump]').focus({ preventScroll:true });
+  toggle.hidden = end || reduceMotion;
+  toggle.innerHTML = demo.paused ? icon('play') + ' Continuă' : icon('pause') + ' Pauză';
+  root.classList.toggle('ld-paused', demo.paused && !end);
+  root.querySelector('[data-demo-jump]').innerHTML = end
+    ? icon('back') + ' Reia exemplul' : 'Vezi oferta ' + icon('arrow');
 }
 function demoSet(i) {
   const s = demoScenarios[i], root = demo.el.closest('.live-demo');
-  Object.assign(demo, { i, b:0, clock:0, plan:demoPlan(s), end:0 });
-  demo.el.innerHTML = '';
-  root.querySelectorAll('[data-demo-pick]').forEach((btn, k) => { btn.setAttribute('aria-pressed', String(k === i)); btn.style.setProperty('--p', 0); });
-  root.querySelector('.ld-steps').innerHTML = demoSteps(s, 0);
-  root.querySelector('#ld-typing').textContent = 'Scrie un mesaj…';
-  root.querySelector('#ld-typing').className = 'ld-placeholder';
-  if (reduceMotion) { demo.el.innerHTML = s.blocks.map(demoBlock).join(''); demo.el.classList.add('ld-static'); demo.b = s.blocks.length; root.querySelector('.ld-steps').innerHTML = demoSteps(s, s.steps.length - 1); }
+  Object.assign(demo, { i, b:reduceMotion ? s.blocks.length : 1, clock:0, paused:false });
+  demo.el.innerHTML = s.blocks.slice(0, demo.b).map(demoBlock).join('');
+  demo.el.scrollTop = 0;
+  demo.el.classList.toggle('ld-static', reduceMotion);
+  root.querySelectorAll('[data-demo-pick]').forEach((btn, k) => {
+    btn.setAttribute('aria-pressed', String(k === i));
+    btn.style.setProperty('--p', 0);
+  });
+  root.querySelector('.ld-steps').innerHTML = demoSteps(s, s.blocks[demo.b-1].step);
+  demoControls();
 }
-function demoAppend(block) {
-  demo.el.insertAdjacentHTML('beforeend', demoBlock(block));
-  const last = demo.el.lastElementChild, top = last.offsetTop - 12;
-  // Derulează doar fereastra de chat, nu pagina: blocul nou ajunge sus, ca să se vadă animația lui.
-  demo.el.scrollTo({ top:Math.max(0, Math.min(top, demo.el.scrollHeight)), behavior:'smooth' });
-  demo.el.closest('.live-demo').querySelector('.ld-steps').innerHTML = demoSteps(demoScenarios[demo.i], block.step);
+function demoAdvance(finish) {
+  const s = demoScenarios[demo.i], root = demo.el.closest('.live-demo');
+  const next = finish ? s.blocks.length : demo.b + 1;
+  if (finish) demo.el.classList.add('ld-static');
+  demo.el.insertAdjacentHTML('beforeend', s.blocks.slice(demo.b, next).map(demoBlock).join(''));
+  demo.b = next;
+  demo.clock = 0;
+  const top = demo.el.scrollHeight - demo.el.clientHeight;
+  demo.el.scrollTo({top, behavior:finish ? 'instant' : 'smooth'});
+  root.querySelector('.ld-steps').innerHTML = demoSteps(s, s.blocks[next-1].step);
+  root.querySelector('[aria-pressed="true"]').style.setProperty('--p', next / s.blocks.length);
+  demoControls();
 }
-function demoTick(ms) {
-  const chat = document.getElementById('ld-chat');
-  if (!chat) { demo.el = null; return; }
-  if (chat !== demo.el) { demo.el = chat; demoSet(0); demoWatch(chat); }
-  if (reduceMotion || demo.paused || !demo.visible || document.hidden) return;
-  demo.clock += ms;
-  const s = demoScenarios[demo.i], typing = chat.closest('.live-demo').querySelector('#ld-typing');
-  while (demo.b < s.blocks.length && demo.clock >= demo.plan[demo.b]) {
-    const block = s.blocks[demo.b];
-    if (block.t === 'user') {
-      const spent = demo.clock - demo.plan[demo.b];
-      if (spent < typeTime(block.text)) {
-        typing.className = '';
-        typing.textContent = (block.talon && spent < 600 ? '📎 talon.jpg  ' : '') + block.text.slice(0, Math.floor(spent / 24));
-        break;
-      }
-      typing.textContent = 'Scrie un mesaj…'; typing.className = 'ld-placeholder';
+const chat = document.getElementById('ld-chat');
+if (chat) {
+  demo.el = chat;
+  demoSet(0);
+  if (!('IntersectionObserver' in window)) demo.visible = true;
+  else new IntersectionObserver(([entry]) => {
+    demo.visible = entry.intersectionRatio >= .25;
+  }, {threshold:[0,.25]}).observe(chat);
+  if (!reduceMotion) setInterval(() => {
+    if (demo.paused || !demo.visible || document.hidden) return;
+    const block = demoScenarios[demo.i].blocks[demo.b];
+    if (!block) return;
+    demo.clock += 100;
+    if (demo.clock >= (block.wait || 1500)) demoAdvance(false);
+  }, 100);
+  chat.closest('.live-demo').addEventListener('click', event => {
+    const pick = event.target.closest('[data-demo-pick]');
+    if (pick) {
+      demoSet(Number(pick.dataset.demoPick));
+      const card = chat.closest('.live-demo');
+      const bounds = card.getBoundingClientRect();
+      if (bounds.bottom > innerHeight || bounds.top < 0) card.scrollIntoView({block:'start'});
     }
-    demoAppend(block); demo.b++;
-  }
-  const total = demo.plan[demo.plan.length - 1] + 6500;
-  chat.closest('.live-demo').querySelector('[aria-pressed="true"]').style.setProperty('--p', Math.min(1, demo.clock / total));
-  if (demo.clock >= total) demoSet((demo.i + 1) % demoScenarios.length);
-}
-// Pornește doar când demonstrația intră în ecran; se oprește singură când iese.
-function demoWatch(chat) {
-  demo.visible = false;
-  if (!('IntersectionObserver' in window)) { demo.visible = true; return; }
-  new IntersectionObserver(entries => { for (const e of entries) demo.visible = e.isIntersecting; }, { threshold:.25 }).observe(chat.closest('.ld-window'));
-}
-setInterval(() => demoTick(50), 50);
-document.addEventListener('click', event => {
-  const pick = event.target.closest('[data-demo-pick]'), toggle = event.target.closest('[data-demo-toggle]');
-  if (pick && demo.el) { demoSet(Number(pick.dataset.demoPick)); demo.paused = false; demoToggleLabel(); }
-  else if (toggle && demo.el) { demo.paused = !demo.paused; demoToggleLabel(); }
-});
-function demoToggleLabel() {
-  const btn = document.querySelector('[data-demo-toggle]');
-  if (!btn) return;
-  btn.innerHTML = demo.paused ? icon('play') + ' Pornește' : icon('pause') + ' Pauză';
-  btn.closest('.live-demo').classList.toggle('ld-paused', demo.paused);
+    if (event.target.closest('[data-demo-toggle]')) {
+      demo.paused = !demo.paused;
+      demoControls();
+    }
+    if (event.target.closest('[data-demo-jump]')) {
+      if (demo.b === demoScenarios[demo.i].blocks.length) demoSet(demo.i);
+      else demoAdvance(true);
+    }
+  });
 }
 
 
@@ -268,26 +274,12 @@ document.addEventListener('toggle', event => {
 }, true);
 document.addEventListener('keydown', event => {
   if (event.key !== 'Escape') return;
+  const mobile = document.querySelector('.header .nav.open');
+  if (mobile && !mobile.querySelector('details[open]')) {
+    mobile.classList.remove('open');
+    const toggle = document.querySelector('.menu-toggle');
+    toggle?.setAttribute('aria-expanded', 'false');
+    toggle?.focus();
+  }
   document.querySelectorAll('.nav-group[open]').forEach(group => { group.open = false; group.querySelector('summary')?.focus(); });
 });
-
-// Prima pagină: fereastra animației ia exact înălțimea rămasă pe ecran, ca titlul și animația să se vadă împreună.
-(function () {
-  const win = document.querySelector('.demo-stage .ld-window');
-  if (!win) return;
-  const card = win.closest('.live-demo');
-  let width = 0;
-  const fit = force => {
-    if (!force && innerWidth === width) return; // pe telefon, bara browserului schimbă înălțimea la scroll
-    width = innerWidth;
-    document.documentElement.style.removeProperty('--ld-h');
-    const top = win.getBoundingClientRect().top + scrollY;
-    const below = parseFloat(getComputedStyle(card).paddingBottom) + 14;
-    const min = innerWidth <= 760 ? 300 : 360;
-    const h = Math.round(Math.max(min, Math.min(640, innerHeight - top - below)));
-    document.documentElement.style.setProperty('--ld-h', h + 'px');
-  };
-  fit(true);
-  addEventListener('resize', () => fit(false));
-  document.fonts?.ready.then(() => fit(true));
-})();

@@ -431,3 +431,11 @@ html{scroll-behavior:smooth}.symbols{position:absolute;width:0;height:0;overflow
 .nav-panel a small{font-size:13px;font-weight:450;color:#bdbdb5;white-space:normal}
 .nav-panel{min-width:330px}
 @media(max-width:760px){.nav-panel a small{display:none}.nav-panel{min-width:0}}
+
+/* Antet compact pe telefoanele înguste. */
+@media (max-width:370px) {
+  .header .brand { font-size:24px; gap:4px; }
+  .header .brand svg { width:24px; height:24px; }
+  .header-row { gap:6px; flex-wrap:nowrap; }
+  .header-actions { gap:5px; }
+}

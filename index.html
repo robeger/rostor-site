@@ -4,14 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#111111">
-<meta name="description" content="Scrii seria de șasiu și numele piesei în Claude, ChatGPT, Gemini sau Mistral. Rostor caută la furnizorii tăi, compară prețurile și face oferta cu adaosul tău.">
-<title>Rostor — Oferte de piese auto din Claude, ChatGPT, Gemini și Mistral</title>
+<meta name="description" content="Caută piese auto după seria de șasiu sau cod. Compară prețuri și stocuri la furnizorii tăi și pregătește oferta în PDF sau Excel cu adaosul magazinului.">
+<title>Rostor — Oferte de piese auto pentru magazine și service-uri</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/b2b.css">
+<link rel="preload" href="/assets/hero.webp" as="image">
+<link rel="stylesheet" href="/assets/mesaj.css">
 </head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -39,18 +41,85 @@
 <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h1"/></symbol>
 </svg>
 <a class="skip" href="#principal">Sari la conținut</a>
-<div id="app"><header class="header"><div class="header-row wrap"><a href="/" class="brand" aria-label="Rostor, pagina principală"><svg aria-hidden="true"><use href="#r-mark"></use></svg>rostor.</a><nav class="nav" aria-label="Navigare site"><details class="nav-group"><summary>Programul</summary><div class="nav-panel"><a href="/ofertare-piese-auto"><b>Ofertare piese auto</b><small>De la seria de șasiu la oferta pentru client</small></a><a href="/receptie-marfa-saga-smartbill"><b>Recepție marfă (NIR)</b><small>Factura furnizorului, verificată și pregătită în SmartBill</small></a><a href="/preferinte"><b>Preferințe</b><small>Adaos, mărci, oferta și datele firmei</small></a><a href="/integrari"><b>Integrări</b><small>Furnizori, cataloage și programe</small></a></div></details><details class="nav-group"><summary>Pentru cine</summary><div class="nav-panel"><a href="/pentru-magazine-piese-auto"><b>Magazine de piese auto</b><small>Oferte, clienți și recepția mărfii</small></a><a href="/pentru-service-uri"><b>Service-uri auto</b><small>Piesele pentru lucrare, cu oferta pentru client</small></a></div></details><a href="/preturi">Prețuri</a><details class="nav-group"><summary>Ajutor</summary><div class="nav-panel"><a href="/ghid"><b>Ghid de utilizare</b><small>De la cont la prima ofertă</small></a><a href="/intrebari"><b>Întrebări frecvente</b><small>Răspunsuri scurte și siguranța datelor</small></a></div></details><a href="/contact">Contact</a><a class="mobile-login" href="https://app.rostor.ro/cont">Intră în cont</a></nav><div class="header-actions"><a class="btn btn-outline login" href="https://app.rostor.ro/cont">Intră în cont</a><a class="btn btn-yellow " href="https://app.rostor.ro/start">Creează cont</a><button class="menu-toggle" type="button" aria-label="Meniu" aria-expanded="false" data-action="menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg></button></div></div></header><main id="principal" tabindex="-1"><section class="hero-intro dark"><div class="wrap">
-<p class="eyebrow">Pentru magazinele de piese auto</p>
-<h1>Oferte de piese auto, <span>direct din Claude, ChatGPT, Gemini sau Mistral.</span></h1>
-<p class="hero-lead">Scrii seria de șasiu și numele piesei. Rostor caută la furnizorii tăi, compară prețurile și face oferta cu adaosul tău.</p>
-
-</div></section><section class="demo-stage" id="produs"><div class="wrap"><div class="live-demo" id="exemple">
-    <div class="ld-side"><div class="ld-tabs" role="group" aria-label="Alege un scenariu"><button type="button" data-demo-pick="0" aria-pressed="true"><b>Cu diagrama producătorului</b><small>Alegi piesa din schema originală</small><i aria-hidden="true"></i></button><button type="button" data-demo-pick="1" aria-pressed="false"><b>Direct la furnizori</b><small>Ai deja codul piesei</small><i aria-hidden="true"></i></button><button type="button" data-demo-pick="2" aria-pressed="false"><b>Din ce spune clientul</b><small>Marcă, model și an, fără VIN</small><i aria-hidden="true"></i></button><button type="button" data-demo-pick="3" aria-pressed="false"><b>Din poza talonului</b><small>Faci o poză și o trimiți</small><i aria-hidden="true"></i></button><button type="button" data-demo-pick="4" aria-pressed="false"><b>Răspuns ca listă</b><small>Direct în conversație, fără panou</small><i aria-hidden="true"></i></button></div>
+<div id="app"><header class="header"><div class="header-row wrap"><a href="/" class="brand" aria-label="Rostor, pagina principală"><svg aria-hidden="true"><use href="#r-mark"></use></svg>rostor.</a><nav class="nav" aria-label="Navigare site"><a href="#produs">Produs</a><a href="#cum-functioneaza">Cum funcționează</a><a href="#intrebari">Întrebări</a><a class="mobile-login" href="https://app.rostor.ro/cont">Intră în cont</a></nav><div class="header-actions"><a class="btn btn-outline login" href="https://app.rostor.ro/cont">Intră în cont</a><a class="btn btn-yellow " href="https://app.rostor.ro/start">Creează cont</a><button class="menu-toggle" type="button" aria-label="Meniu" aria-expanded="false" data-action="menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg></button></div></div></header><main id="principal" tabindex="-1">
+  <section class="hero dark">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1><span class="first-line">Piese auto.</span> <span>La un mesaj</span> <span>distanță.</span></h1>
+        <p>Scrii în chat seria de șasiu și piesa. Rostor compară prețurile și stocurile furnizorilor tăi și pregătește oferta cu adaosul magazinului.</p>
+        <div class="hero-actions">
+          <a class="btn btn-yellow btn-large" href="https://app.rostor.ro/start">Creează cont</a>
+          <a class="btn btn-outline btn-large" href="#cum-functioneaza">Vezi cum funcționează</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img class="hero-art" src="/assets/hero.webp" width="1254" height="1254" fetchpriority="high" alt="">
+        <a class="hero-label" href="#exemple"><svg class="icon" aria-hidden="true"><use href="#i-gear"></use></svg><div>Exemplu de lucru<strong>VIN <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg> OEM <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg> Ofertă</strong></div></a>
+      </div>
+    </div>
+  </section>
+  <div class="band">
+    <ul class="wrap">
+      <li><a href="/integrari#cataloage"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg> Cataloage OEM</a></li>
+      <li class="diamond" aria-hidden="true"></li>
+      <li><a href="/integrari#furnizori"><svg class="icon" aria-hidden="true"><use href="#i-truck"></use></svg> Furnizori de piese</a></li>
+      <li class="diamond" aria-hidden="true"></li>
+      <li><a href="/ofertare-piese-auto"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg> Oferte PDF și Excel</a></li>
+    </ul>
+  </div>
+  <section class="section product" id="produs">
+    <div class="wrap product-grid">
+      <h2>De la cerere <span>la ofertă.</span></h2>
+      <div class="features">
+        <div class="feature"><div class="icon-block"><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg></div><div><h3>Identifici piesa</h3><p>Pornești de la seria de șasiu sau de la un cod. Verifici în catalog ce variantă se potrivește.</p></div></div>
+        <div class="feature"><div class="icon-block"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg></div><div><h3>Compari la furnizori</h3><p>Vezi prețul și disponibilitatea la furnizorii care au răspuns. Alegi marca și cantitatea.</p></div></div>
+        <div class="feature"><div class="icon-block"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg></div><div><h3>Pregătești oferta</h3><p>Rostor aplică adaosul magazinului. Verifici prețul final și descarci oferta în PDF sau Excel.</p></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="section dark workflow" id="cum-functioneaza">
+    <div class="wrap">
+      <div class="workflow-heading">
+        <h2>Rostor, în asistentul tău.</h2>
+        <a class="btn btn-outline" href="/ghid">Vezi ghidul <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+      </div>
+      <ol class="steps">
+        <li><strong aria-hidden="true">01</strong><div><h3>Creezi contul</h3><p>Adaugi firma și datele care vor apărea pe ofertă.</p></div></li>
+        <li><strong aria-hidden="true">02</strong><div><h3>Conectezi furnizorii</h3><p>Cu conturile magazinului vezi prețurile negociate.</p></div></li>
+        <li><strong aria-hidden="true">03</strong><div><h3>Ceri o ofertă</h3><p>Scrii piesa și seria de șasiu în conversație. Tu alegi ce îi trimiți clientului.</p></div></li>
+      </ol>
+      <p class="assistants">Testezi ofertarea cu date fictive în <a href="/ghid#asistent">Asistentul din portal</a> sau conectezi <a href="/integrari#asistenti">Claude, ChatGPT, Gemini sau Mistral</a>.</p>
+    </div>
+  </section>
+  <section class="examples" aria-label="Exemple de ofertare">
+    <div class="wrap">
+      <div class="live-demo" id="exemple">
+    <div class="ld-side"><div class="ld-tabs" role="group" aria-label="Alege un scenariu"><button type="button" data-demo-pick="0" aria-pressed="true"><b>Cu diagrama producătorului</b><small>Alegi piesa din schema originală</small><i aria-hidden="true"></i></button><button type="button" data-demo-pick="1" aria-pressed="false"><b>Direct la furnizori</b><small>Ai deja codul piesei</small><i aria-hidden="true"></i></button><button type="button" data-demo-pick="2" aria-pressed="false"><b>Din ce spune clientul</b><small>Marcă, model și an, fără VIN</small><i aria-hidden="true"></i></button><button type="button" data-demo-pick="3" aria-pressed="false"><b>Din poza talonului</b><small>Exemplu cu date fictive</small><i aria-hidden="true"></i></button><button type="button" data-demo-pick="4" aria-pressed="false"><b>Răspuns ca listă</b><small>Direct în conversație, fără panou</small><i aria-hidden="true"></i></button></div>
     <ol class="ld-steps"><li aria-current="step">Scrii VIN-ul și piesa</li><li>Rostor identifică mașina</li><li>Alegi codul din diagramă</li><li>Vezi prețurile la furnizori</li><li>Bifezi și primești oferta</li></ol>
-    <button type="button" class="ld-toggle" data-demo-toggle=""><svg class="icon" aria-hidden="true"><use href="#i-pause"></use></svg> Pauză</button></div>
-    <div class="ld-window"><div class="ld-bar"><span class="ld-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Conversație în Claude, ChatGPT, Gemini sau Mistral</span><small>Date și prețuri fictive</small></div>
-    <div class="ld-chat" id="ld-chat"><div class="ld-msg ld-user"><p>Plăcuțe frână față pentru VIN WVWZZZ1KZAW000001</p></div></div>
-    <div class="ld-input"><span id="ld-typing" class="ld-placeholder">Scrie un mesaj…</span><span class="ld-send" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></span></div></div></div><div class="hero-works" aria-label="Funcționează cu"><span class="hero-works-label">Funcționează cu</span><span>Claude</span><span>ChatGPT</span><span>Gemini</span><span>Mistral</span><span>ePiesa</span><span>Autokarma</span><span>Bárdi Auto</span><span>Unix Auto</span><span>Partsouq</span><span>Partslink24</span><span>SmartBill</span><a href="/integrari">toate</a></div></div></section><section class="section b2b-body"><div class="wrap b2b-flow"><div class="b2b-block"><h2>Ce face Rostor</h2><p class="b2b-intro">Lucrezi din conversație. Rostor face legătura cu furnizorii, cataloagele și programele magazinului.</p><div class="b2b-cards"><div class="b2b-card is-link"><h3><a href="/ofertare-piese-auto">Ofertare piese auto</a></h3><p>De la seria de șasiu la oferta pentru client.</p></div><div class="b2b-card is-link"><h3><a href="/receptie-marfa-saga-smartbill">Recepție marfă (NIR)</a></h3><p>Factura furnizorului, verificată și pregătită în SmartBill.</p></div><div class="b2b-card is-link"><h3><a href="/preferinte">Preferințe</a></h3><p>Adaosul, mărcile, oferta și datele firmei, setate o dată.</p></div><div class="b2b-card is-link"><h3><a href="/integrari">Integrări</a></h3><p>Furnizorii, cataloagele și programele cu care lucrează.</p></div></div></div><div class="b2b-block"><h2>Pentru cine</h2><div class="b2b-cards"><div class="b2b-card is-link"><h3><a href="/pentru-magazine-piese-auto">Magazine de piese auto</a></h3><p>Oferte, clienți și recepția mărfii, cu furnizorii tăi.</p></div><div class="b2b-card is-link"><h3><a href="/pentru-service-uri">Service-uri auto</a></h3><p>Piesele pentru lucrare, cu oferta pentru client.</p></div></div></div><div class="b2b-block"><h2>Cum începi</h2><div class="b2b-cards"><div class="b2b-card"><h3>1. Creezi contul</h3><p>Gratuit în accesul anticipat.</p></div><div class="b2b-card"><h3>2. Conectezi asistentul și furnizorii</h3><p>Cu conturile tale.</p></div><div class="b2b-card"><h3>3. Ceri prima ofertă</h3><p>Scrii seria de șasiu și piesa.</p></div></div><p class="b2b-more"><a class="text-link" href="/ghid">Ghid de utilizare →</a></p></div></div></section><section class="section dark pilot b2b-cta-band"><div class="wrap pilot-grid"><div><h2 class="site-h2">Încearcă Rostor <span>pe cererile tale reale.</span></h2><p class="pilot-lead">Accesul anticipat e gratuit. Pilotul include configurarea împreună, la o primă întâlnire.</p><a class="btn btn-yellow btn-large" href="/contact?tip=pilot" data-tip="pilot">Vreau în pilot</a></div><ol class="pilot-points"><li><strong aria-hidden="true">01</strong><div><h3>Creezi contul</h3><p>Gratuit, în accesul anticipat.</p></div></li><li><strong aria-hidden="true">02</strong><div><h3>Conectezi asistentul și furnizorii</h3><p>Cu conturile tale, deci vezi prețurile tale.</p></div></li><li><strong aria-hidden="true">03</strong><div><h3>Ceri prima ofertă</h3><p>Scrii VIN-ul și piesa într-o conversație nouă.</p></div></li></ol></div></section></main><footer class="footer site-footer"><div class="wrap">
+    </div>
+    <div class="ld-window"><div class="ld-bar"><span class="ld-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Demonstrație</span><small>Date fictive</small></div>
+    <div class="ld-chat" id="ld-chat" role="region" aria-label="Conversație cu date fictive" tabindex="0"><div class="ld-msg ld-user"><p>Plăcuțe frână față pentru VIN WVWZZZ1KZAW000001</p></div></div>
+    <div class="ld-controls"><button type="button" class="ld-toggle" data-demo-toggle><svg class="icon" aria-hidden="true"><use href="#i-pause"></use></svg> Pauză</button><button type="button" class="ld-jump" data-demo-jump>Vezi oferta <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></button></div></div></div>
+      <div class="more"><a href="/ofertare-piese-auto">Detalii despre ofertare <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a><a href="/preferinte">Cum setezi adaosul <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a><a href="/receptie-marfa-saga-smartbill">Recepția mărfii <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a></div>
+    </div>
+  </section>
+  <section class="section faq" id="intrebari">
+    <div class="wrap faq-grid">
+      <h2>Întrebări<br> frecvente</h2>
+      <div class="questions">
+        <details name="faq"><summary><svg class="icon" aria-hidden="true"><use href="#i-bot"></use></svg><span>Trebuie să am cont la un asistent AI?</span><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg></summary><p>Pentru ofertare poți testa Asistentul din portalul Rostor. Mesajele și fișierele ajung la Claude (Anthropic). Folosește date de test. Dacă lucrezi deja cu Claude, ChatGPT, Gemini sau Mistral, vezi <a href="/ghid#asistent">cum conectezi un asistent extern</a>.</p></details>
+        <details name="faq"><summary><svg class="icon" aria-hidden="true"><use href="#i-truck"></use></svg><span>Cu ce furnizori pot lucra?</span><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg></summary><p>Rostor caută la ePiesa, Autokarma, Bárdi Auto și Unix Auto. Pentru Unix Auto și Partsouq, ține browserul deschis cu extensia Rostor activă. Vezi <a href="/integrari">condițiile pentru fiecare sursă</a>.</p></details>
+        <details name="faq"><summary><svg class="icon" aria-hidden="true"><use href="#i-box"></use></svg><span>Pot face o ofertă fără seria de șasiu?</span><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg></summary><p>Da. Dacă ai codul piesei, poți căuta direct la furnizori. Altfel, pornești de la marcă, model, an și motorizare. Verifică dacă piesa se potrivește înainte de a trimite oferta.</p></details>
+        <details name="faq"><summary><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg><span>Ce vede clientul pe ofertă?</span><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg></summary><p>Piesele alese, cantitățile, prețurile de vânzare și totalul. Costul de achiziție și adaosul rămân la tine. Tu trimiți documentul.</p></details>
+        <details name="faq"><summary><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg><span>Cât costă Rostor?</span><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg></summary><p>Accesul anticipat este gratuit, fără card. Abonamentele la cataloage sau asistenți externi se plătesc separat, dacă sunt necesare. Vezi <a href="/preturi">prețurile și opțiunile de configurare</a>.</p></details>
+      </div>
+    </div>
+  </section>
+  <section class="closing"><div class="wrap cta-row">
+    <h2>Încearcă Rostor<br> în magazinul tău.</h2>
+    <div><a class="btn btn-black btn-large" href="https://app.rostor.ro/start">Creează cont <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a><a class="free" href="/preturi">Acces anticipat gratuit, fără card</a></div>
+  </div></section>
+</main><footer class="footer site-footer"><div class="wrap">
 <div class="footer-top">
 <div class="footer-intro"><a href="/" class="brand" aria-label="Rostor, pagina principală"><svg aria-hidden="true"><use href="#r-mark"></use></svg>rostor.</a>
 <p>Oferte de piese auto din Claude, ChatGPT, Gemini și Mistral, cu furnizorii și prețurile tale.</p>
